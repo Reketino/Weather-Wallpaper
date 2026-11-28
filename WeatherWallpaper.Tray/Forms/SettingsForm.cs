@@ -219,6 +219,7 @@ public sealed class SettingsForm : Form
     catch (Exception ex)
     {
         MessageBox.Show(
+            this,
             
         )
     }
