@@ -221,6 +221,8 @@ public sealed class SettingsForm : Form
         MessageBox.Show(
             this,
             $"Failed to save settings: \n\n{ex.Message}",
+            "Settings Error",
+            MessageBoxButtons.OK,
             
         )
     }
