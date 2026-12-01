@@ -195,6 +195,8 @@ public sealed class SettingsForm : Form
         object? sender, 
         EventArgs e)
     {
+        try 
+        {
         _config.Wallpaper.UpdateIntervalMinutes =
             (int)_updateIntervalInput.Value;
         
@@ -223,6 +225,7 @@ public sealed class SettingsForm : Form
             $"Failed to save settings: \n\n{ex.Message}",
             "Settings Error",
             MessageBoxButtons.OK,
-            
-        )
+            MessageBox.Error);
     }
+  }
+}
