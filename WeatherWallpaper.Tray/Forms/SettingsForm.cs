@@ -197,35 +197,35 @@ public sealed class SettingsForm : Form
     {
         try 
         {
-        _config.Wallpaper.UpdateIntervalMinutes =
-            (int)_updateIntervalInput.Value;
+            _config.Wallpaper.UpdateIntervalMinutes =
+                (int)_updateIntervalInput.Value;
         
-        _config.Weather.AutomaticLocation =
-            _automaticLocationInput.Checked;
+            _config.Weather.AutomaticLocation =
+                _automaticLocationInput.Checked;
         
-        _config.Weather.Latitude =
-            (double)_latitudeInput.Value;
+            _config.Weather.Latitude =
+                (double)_latitudeInput.Value;
 
-        _config.Weather.Longitude =
-            (double)_longitudeInput.Value;
+            _config.Weather.Longitude =
+                (double)_longitudeInput.Value;
 
-        ConfigLoader.Save(_config);
+            ConfigLoader.Save(_config);
         
-        if (_onSettingsSaved is not null)
-        {
-            await _onSettingsSaved();
+            if (_onSettingsSaved is not null)
+            {
+                await _onSettingsSaved();
+            }
+        
+            Close();
         }
-        
-        Close();
+          catch (Exception ex)
+        {
+            MessageBox.Show(
+                this,
+                $"Failed to save settings:\n\n{ex.Message}",
+                "Settings Error",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+        }
     }
-    catch (Exception ex)
-    {
-        MessageBox.Show(
-            this,
-            $"Failed to save settings: \n\n{ex.Message}",
-            "Settings Error",
-            MessageBoxButtons.OK,
-            MessageBox.Error);
-    }
-  }
 }
