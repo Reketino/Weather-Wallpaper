@@ -69,8 +69,7 @@ internal static class Program
                         config.Wallpaper.UpdateIntervalMinutes
                         * 60
                         * 1000; 
-                }
-                );
+                });
 
             form.ShowDialog();
         });
