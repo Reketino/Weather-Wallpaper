@@ -33,7 +33,7 @@ internal static class Program
             
         }
 
-    IWeatherService weatherService = await CreateWeatherServiceAsync(config);
+        IWeatherService weatherService = await CreateWeatherServiceAsync(config);
 
     IWallpaperService wallpaperService = new WindowsWallpaperService();
     IWallpaperProvider wallpaperProvider = new LocalWallpaperProvider();
