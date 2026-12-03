@@ -63,7 +63,7 @@ internal static class Program
         {
             using var form = new SettingsForm(
                 config,
-                () =>
+                async () =>
                 {
                     timer.Interval =
                     config.Wallpaper.UpdateIntervalMinutes
