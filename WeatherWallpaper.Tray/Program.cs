@@ -13,7 +13,7 @@ internal static class Program
     private static string? _lastCondition;
 
     [STAThread]
-    static async Task Main()
+    private static async Task Main()
     {
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
@@ -23,6 +23,7 @@ internal static class Program
         IStateService stateService = new StateService();
         
         var state = await stateService.LoadAsync();
+
         if (state is not null)
         {
             _lastCondition = state.LastCondition;
@@ -32,35 +33,7 @@ internal static class Program
             
         }
 
-        double latitude;
-        double longitude;
-
-        if (config.Weather.AutomaticLocation)
-        {
-            ILocationService locationService = new IpLocationService();
-
-            var location = await locationService.GetLocationAsync();
-
-            latitude = location.Latitude;
-            longitude = location.Longitude;
-
-            Console.WriteLine(
-                $"Automatic location: {location.City}" +
-                $"({latitude:F4}, {longitude:F4})");
-    }
-    else
-    {
-        latitude = config.Weather.Latitude;
-        longitude = config.Weather.Longitude;
-
-        Console.WriteLine(
-            $"Manual location: ({latitude:F4}, {longitude:F4})");
-    }
-
-    IWeatherService weatherService = new MetWeatherService(
-        latitude,
-        longitude
-    );
+        IWeatherService weatherService = await CreateWeatherServiceAsync(config);
 
         IWallpaperService wallpaperService = new WindowsWallpaperService();
         IWallpaperProvider wallpaperProvider = new LocalWallpaperProvider();
@@ -90,14 +63,13 @@ internal static class Program
         {
             using var form = new SettingsForm(
                 config,
-                () =>
+                async () =>
                 {
                     timer.Interval =
-                    config.Wallpaper.UpdateIntervalMinutes
-                    * 60
-                    * 1000; 
-                }
-                );
+                        config.Wallpaper.UpdateIntervalMinutes
+                        * 60
+                        * 1000; 
+                });
 
             form.ShowDialog();
         });
@@ -120,6 +92,11 @@ internal static class Program
         _ = SafeUpdate(weatherService, wallpaperService, wallpaperProvider,stateService, tray);
 
         Application.Run();
+    }
+
+    private static async Task<IWeatherService> CreateWeatherServiceAsync(AppSettings config)
+    {
+        throw new NotImplementedException();
     }
 
     private static async Task SafeUpdate(
