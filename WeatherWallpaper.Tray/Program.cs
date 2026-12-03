@@ -66,7 +66,7 @@ internal static class Program
                 async () =>
                 {
                     timer.Interval =
-                    config.Wallpaper.UpdateIntervalMinutes
+                        config.Wallpaper.UpdateIntervalMinutes
                     * 60
                     * 1000; 
                 }
