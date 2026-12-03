@@ -23,6 +23,7 @@ internal static class Program
         IStateService stateService = new StateService();
         
         var state = await stateService.LoadAsync();
+        
         if (state is not null)
         {
             _lastCondition = state.LastCondition;
