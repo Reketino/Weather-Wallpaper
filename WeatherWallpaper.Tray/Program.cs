@@ -69,6 +69,9 @@ internal static class Program
                         config.Wallpaper.UpdateIntervalMinutes
                         * 60
                         * 1000; 
+
+                    weatherService = await CreateWeatherServiceAsync(config);
+                    
                 });
 
             form.ShowDialog();
