@@ -68,7 +68,7 @@ internal static class Program
                     timer.Interval =
                         config.Wallpaper.UpdateIntervalMinutes
                         * 60
-                    * 1000; 
+                        * 1000; 
                 }
                 );
 
