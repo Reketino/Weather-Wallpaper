@@ -13,7 +13,7 @@ internal static class Program
     private static string? _lastCondition;
 
     [STAThread]
-     static async Task Main()
+    private static async Task Main()
     {
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
