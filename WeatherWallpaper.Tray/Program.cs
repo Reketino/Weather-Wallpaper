@@ -36,7 +36,7 @@ internal static class Program
         IWeatherService weatherService = await CreateWeatherServiceAsync(config);
 
         IWallpaperService wallpaperService = new WindowsWallpaperService();
-    IWallpaperProvider wallpaperProvider = new LocalWallpaperProvider();
+        IWallpaperProvider wallpaperProvider = new LocalWallpaperProvider();
 
         var tray = new NotifyIcon()
         {
