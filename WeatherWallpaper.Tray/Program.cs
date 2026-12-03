@@ -96,6 +96,11 @@ internal static class Program
         Application.Run();
     }
 
+    private static async Task<IWeatherService> CreateWeatherServiceAsync(AppSettings config)
+    {
+        throw new NotImplementedException();
+    }
+
     private static async Task SafeUpdate(
         IWeatherService weatherService,
         IWallpaperService wallpaperService,
