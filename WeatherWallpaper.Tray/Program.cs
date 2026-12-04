@@ -71,7 +71,10 @@ internal static class Program
                         * 1000; 
 
                     weatherService = await CreateWeatherServiceAsync(config);
-                    
+
+                    Console.WriteLine(
+                        "Settings updated. Weather service recreated.");
+                        
                 });
 
             form.ShowDialog();
