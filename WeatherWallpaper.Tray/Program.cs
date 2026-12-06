@@ -54,7 +54,11 @@ internal static class Program
         };
 
         var menu = new ContextMenuStrip();
-        menu.Items.Add("Update now", null, async (s, e) =>
+
+        menu.Items.Add(
+            "Update now", 
+            null, 
+            async (s, e) =>
         {
            await SafeUpdate(weatherService, wallpaperService, wallpaperProvider, stateService, tray); 
         });
@@ -108,6 +112,9 @@ internal static class Program
 
     private static async Task<IWeatherService> CreateWeatherServiceAsync(AppSettings config)
     {
+        double latitude;
+        double longitude;
+        
         throw new NotImplementedException();
     }
 
