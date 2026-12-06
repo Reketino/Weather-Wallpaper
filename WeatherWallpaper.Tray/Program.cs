@@ -60,7 +60,7 @@ internal static class Program
         });
 
         menu.Items.Add("Settings...", null, (s, e) =>
-        {
+            {
             using var form = new SettingsForm(
                 config,
                 async () =>
@@ -74,7 +74,13 @@ internal static class Program
 
                     Console.WriteLine(
                         "Settings updated. Weather service recreated.");
-                        
+                    
+                    await SafeUpdate(
+                        weatherService,
+                        wallpaperService,
+                        wallpaperProvider,
+                        stateService,
+                        tray);
                 });
 
             form.ShowDialog();
