@@ -114,6 +114,8 @@ internal static class Program
     {
         double latitude;
         double longitude;
+
+        if (config.Weather.AutomaticLocation)
         
         throw new NotImplementedException();
     }
