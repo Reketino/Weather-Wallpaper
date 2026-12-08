@@ -116,6 +116,15 @@ internal static class Program
         double longitude;
 
         if (config.Weather.AutomaticLocation)
+        {
+            ILocationService locationService =
+            new IpLocationService();
+
+            var location =
+                await locationService.GetLocationAsync();
+
+            
+        }
         
         throw new NotImplementedException();
     }
