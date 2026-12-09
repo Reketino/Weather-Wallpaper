@@ -123,7 +123,6 @@ internal static class Program
             var location =
                 await locationService.GetLocationAsync();
 
-            
         }
         
         throw new NotImplementedException();
