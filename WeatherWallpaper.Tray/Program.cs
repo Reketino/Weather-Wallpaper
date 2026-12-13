@@ -123,6 +123,8 @@ internal static class Program
             var location =
                 await locationService.GetLocationAsync();
 
+            latitude = location.Latitude;
+            longitude = location.Longitude;
         }
         
         throw new NotImplementedException();
