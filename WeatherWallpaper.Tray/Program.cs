@@ -125,6 +125,10 @@ internal static class Program
 
             latitude = location.Latitude;
             longitude = location.Longitude;
+
+            Console.WriteLine(
+                $"Automatic location: {location.City} " + 
+                $"{latitude:F4}, {longitude:F4}");
         }
         
         throw new NotImplementedException();
