@@ -130,8 +130,10 @@ internal static class Program
                 $"Automatic location: {location.City} " + 
                 $"{latitude:F4}, {longitude:F4}");
         }
-        
-        throw new NotImplementedException();
+        else
+        {
+            
+        }
     }
 
     private static async Task SafeUpdate(
