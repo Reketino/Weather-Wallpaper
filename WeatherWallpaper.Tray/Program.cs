@@ -132,7 +132,7 @@ internal static class Program
         }
         else
         {
-            
+            latitude = config.Weather.Latitude;
         }
     }
 
