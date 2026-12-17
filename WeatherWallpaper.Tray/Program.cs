@@ -133,6 +133,7 @@ internal static class Program
         else
         {
             latitude = config.Weather.Latitude;
+            longitude = config.Weather.Longitude;
         }
     }
 
