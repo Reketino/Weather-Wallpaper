@@ -134,6 +134,9 @@ internal static class Program
         {
             latitude = config.Weather.Latitude;
             longitude = config.Weather.Longitude;
+
+            Console.WriteLine($"Maunal location: ({latitude:F4}, {longitude:F4})");
+            
         }
     }
 
