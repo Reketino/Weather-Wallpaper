@@ -136,8 +136,11 @@ internal static class Program
             longitude = config.Weather.Longitude;
 
             Console.WriteLine($"Maunal location: ({latitude:F4}, {longitude:F4})");
-            
         }
+
+        return new MetWeatherService(
+            latitude,
+            longitude);
     }
 
     private static async Task SafeUpdate(
