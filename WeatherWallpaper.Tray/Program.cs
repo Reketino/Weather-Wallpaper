@@ -186,7 +186,8 @@ internal static class Program
             _lastCondition = weather.Condition;
 
             Console.WriteLine(
-                $"Updated: {weather.Condition} |" + "{weather.Temperature:F1}°C");
+                $"Updated: {weather.Condition} |" + 
+                "{weather.Temperature:F1}°C");
         }
         catch (Exception ex)
         {
