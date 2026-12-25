@@ -76,8 +76,7 @@ internal static class Program
 
                     weatherService = await CreateWeatherServiceAsync(config);
 
-                    Console.WriteLine(
-                        "Settings updated. Weather service recreated.");
+                    Console.WriteLine("Settings updated. Weather service recreated.");
                     
                     await SafeUpdate(
                         weatherService,
