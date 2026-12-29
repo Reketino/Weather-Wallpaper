@@ -159,7 +159,7 @@ internal static class Program
 
             tray.Icon = IconMapper.GetIcon(weather.Condition);
             tray.Text = 
-                $"Weather: {weather.Condition}" + "{weather.Temperature:F1}°C";
+                $"Weather: {weather.Condition} | {weather.Temperature:F1}°C";
 
             if (_lastCondition == weather.Condition)
             {
